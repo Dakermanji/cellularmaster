@@ -18,3 +18,25 @@ document.querySelectorAll('[data-comparison]').forEach((comparison) => {
   slider.addEventListener('input', update);
   update();
 });
+
+// Move the customer review carousel one card at a time.
+document.querySelectorAll('[data-reviews-carousel]').forEach((carousel) => {
+  const section = carousel.closest('.home-reviews');
+  const previous = section.querySelector('[data-review-prev]');
+  const next = section.querySelector('[data-review-next]');
+  const updateControls = () => {
+    previous.disabled = carousel.scrollLeft <= 1;
+    next.disabled = carousel.scrollLeft >= carousel.scrollWidth - carousel.clientWidth - 1;
+  };
+  const move = (direction) => {
+    const card = carousel.querySelector('.review-card');
+    const gap = parseFloat(getComputedStyle(carousel).gap) || 0;
+    carousel.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior: 'smooth' });
+  };
+
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  carousel.addEventListener('scroll', updateControls, { passive: true });
+  window.addEventListener('resize', updateControls);
+  updateControls();
+});

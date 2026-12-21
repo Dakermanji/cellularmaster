@@ -1157,10 +1157,16 @@ body {
     linear-gradient(125deg, #0b2b40, #123f59 58%, #0c3149);
 }
 
+.reviews-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 38px;
+}
+
 .reviews-heading {
   max-width: 680px;
-  margin: 0 auto 42px;
-  text-align: center;
 }
 
 .reviews-kicker {
@@ -1180,23 +1186,49 @@ body {
   line-height: 1.15;
 }
 
-.reviews-heading > p:last-child {
-  margin: 0;
-  color: #bfd5df;
+.reviews-controls {
+  display: flex;
+  gap: 10px;
+  padding-bottom: 4px;
 }
 
-.reviews-grid {
+.reviews-controls button {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border: 1px solid #5a91a7;
+  border-radius: 50%;
+  background: #1a526d;
+  color: #f6fbfd;
+  cursor: pointer;
 }
+
+.reviews-controls button:hover:not(:disabled) { background: #226782; }
+.reviews-controls button:disabled { opacity: .4; cursor: default; }
+.reviews-controls button:focus-visible,
+.reviews-carousel:focus-visible { outline: 3px solid #a2eafa; outline-offset: 3px; }
+
+.reviews-carousel {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  padding: 2px 2px 24px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.reviews-carousel::-webkit-scrollbar { display: none; }
 
 .review-card {
+  flex: 0 0 calc((100% - 44px) / 3);
+  min-width: 0;
   margin: 0;
   border: 1px solid #32708a;
   border-radius: 20px;
   background: linear-gradient(145deg, #1a526d, #123c55);
   box-shadow: 0 14px 38px rgb(2 25 39 / 18%);
+  scroll-snap-align: start;
 }
 
 .review-card .card-body {
@@ -1263,12 +1295,17 @@ body {
 .review-card figcaption a:focus-visible { outline: 3px solid rgb(22 133 179 / 35%); outline-offset: 4px; }
 
 @media (max-width: 1199px) {
-  .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .review-card { flex-basis: calc((100% - 22px) / 2); }
 }
 
 @media (max-width: 650px) {
-  .reviews-grid { grid-template-columns: 1fr; }
+  .reviews-header { align-items: flex-start; flex-direction: column; }
+  .review-card { flex-basis: 100%; }
   .review-card .card-body { min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-carousel { scroll-behavior: auto; }
 }
 
 /* Before and after comparisons */
