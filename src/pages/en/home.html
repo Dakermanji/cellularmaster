@@ -201,4 +201,40 @@
       </div>
     </div>
   </section>
+  <section class="home-results" aria-labelledby="results-title">
+    <div class="container">
+      <div class="results-heading">
+        <p class="results-kicker">SCREEN REPAIR EXAMPLES</p>
+        <h2 id="results-title">Before and after, side by side.</h2>
+        <p>Drag the sliders to compare damaged and clear screens.</p>
+      </div>
+      <div class="results-grid">
+        <article class="card result-card">
+          <div class="card-body">
+            <div class="result-card-heading"><i class="bi bi-phone" aria-hidden="true"></i><h3>iPhone screen</h3></div>
+            <div class="result-comparison" data-comparison>
+              <img class="result-image" src="{{basePath}}assets/images/iphone-after.png" alt="iPhone with a clear screen" loading="lazy">
+              <img class="result-image result-image-before" src="{{basePath}}assets/images/iphone-before.png" alt="" loading="lazy">
+              <span class="result-label result-label-before">Before</span><span class="result-label result-label-after">After</span>
+              <span class="result-divider" aria-hidden="true"><span><i class="bi bi-arrow-left-right"></i></span></span>
+              <input type="range" min="0" max="100" value="50" aria-label="Compare damaged and clear iPhone screens">
+            </div>
+          </div>
+        </article>
+        <article class="card result-card">
+          <div class="card-body">
+            <div class="result-card-heading"><i class="bi bi-tablet" aria-hidden="true"></i><h3>iPad screen</h3></div>
+            <div class="result-comparison" data-comparison>
+              <img class="result-image" src="{{basePath}}assets/images/ipad-after.png" alt="iPad with a clear screen" loading="lazy">
+              <img class="result-image result-image-before" src="{{basePath}}assets/images/ipad-before.png" alt="" loading="lazy">
+              <span class="result-label result-label-before">Before</span><span class="result-label result-label-after">After</span>
+              <span class="result-divider" aria-hidden="true"><span><i class="bi bi-arrow-left-right"></i></span></span>
+              <input type="range" min="0" max="100" value="50" aria-label="Compare damaged and clear iPad screens">
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="results-note">Visual examples; these are not verified customer repair photos.</p>
+    </div>
+  </section>
 </main>

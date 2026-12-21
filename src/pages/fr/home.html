@@ -201,4 +201,40 @@
       </div>
     </div>
   </section>
+  <section class="home-results" aria-labelledby="results-title">
+    <div class="container">
+      <div class="results-heading">
+        <p class="results-kicker">EXEMPLES DE RÉPARATION D’ÉCRAN</p>
+        <h2 id="results-title">Avant et après, côte à côte.</h2>
+        <p>Faites glisser les curseurs pour comparer des écrans abîmés et intacts.</p>
+      </div>
+      <div class="results-grid">
+        <article class="card result-card">
+          <div class="card-body">
+            <div class="result-card-heading"><i class="bi bi-phone" aria-hidden="true"></i><h3>Écran d’iPhone</h3></div>
+            <div class="result-comparison" data-comparison>
+              <img class="result-image" src="{{basePath}}assets/images/iphone-after.png" alt="iPhone avec un écran intact" loading="lazy">
+              <img class="result-image result-image-before" src="{{basePath}}assets/images/iphone-before.png" alt="" loading="lazy">
+              <span class="result-label result-label-before">Avant</span><span class="result-label result-label-after">Après</span>
+              <span class="result-divider" aria-hidden="true"><span><i class="bi bi-arrow-left-right"></i></span></span>
+              <input type="range" min="0" max="100" value="50" aria-label="Comparer des écrans d’iPhone abîmé et intact">
+            </div>
+          </div>
+        </article>
+        <article class="card result-card">
+          <div class="card-body">
+            <div class="result-card-heading"><i class="bi bi-tablet" aria-hidden="true"></i><h3>Écran d’iPad</h3></div>
+            <div class="result-comparison" data-comparison>
+              <img class="result-image" src="{{basePath}}assets/images/ipad-after.png" alt="iPad avec un écran intact" loading="lazy">
+              <img class="result-image result-image-before" src="{{basePath}}assets/images/ipad-before.png" alt="" loading="lazy">
+              <span class="result-label result-label-before">Avant</span><span class="result-label result-label-after">Après</span>
+              <span class="result-divider" aria-hidden="true"><span><i class="bi bi-arrow-left-right"></i></span></span>
+              <input type="range" min="0" max="100" value="50" aria-label="Comparer des écrans d’iPad abîmé et intact">
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="results-note">Exemples visuels; il ne s’agit pas de photos de réparations clients vérifiées.</p>
+    </div>
+  </section>
 </main>

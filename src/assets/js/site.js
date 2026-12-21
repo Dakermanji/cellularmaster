@@ -10,3 +10,11 @@ document.querySelectorAll('[data-nav]').forEach((link) => {
     link.setAttribute('aria-current', 'page');
   }
 });
+
+// Keep each before/after image aligned with its range control.
+document.querySelectorAll('[data-comparison]').forEach((comparison) => {
+  const slider = comparison.querySelector('input[type="range"]');
+  const update = () => comparison.style.setProperty('--position', `${slider.value}%`);
+  slider.addEventListener('input', update);
+  update();
+});
