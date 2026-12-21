@@ -936,3 +936,112 @@ body {
   .device-service-card .card-body { flex-direction: column; }
   .device-service-icon { flex-basis: 68px; width: 68px; height: 68px; }
 }
+
+/* About Cellular Master */
+.home-about {
+  padding-block: clamp(72px, 8vw, 112px);
+  background: #fff;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(42px, 7vw, 108px);
+}
+
+.about-photo-wrap {
+  position: relative;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #dcecf2;
+  border-radius: 26px;
+  background: #f1f8fb;
+  box-shadow: 0 22px 55px rgb(18 59 87 / 10%);
+}
+
+.about-photo {
+  display: block;
+  width: 100%;
+  height: clamp(420px, 39vw, 570px);
+  border-radius: 17px;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.about-photo-label {
+  position: absolute;
+  right: -20px;
+  bottom: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 19px;
+  border-radius: 12px;
+  background: var(--cm-blue);
+  box-shadow: 0 12px 28px rgb(18 59 87 / 19%);
+  color: #fff;
+  font-size: .85rem;
+  font-weight: 750;
+}
+
+.about-kicker {
+  margin-bottom: 16px;
+  color: var(--cm-blue-dark);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+
+.about-copy h2 {
+  max-width: 640px;
+  margin-bottom: 22px;
+  color: var(--cm-ink);
+  font-size: clamp(2.15rem, 3.8vw, 3.6rem);
+  font-weight: 750;
+  letter-spacing: -.05em;
+  line-height: 1.13;
+  text-wrap: balance;
+}
+
+.about-intro {
+  max-width: 570px;
+  margin-bottom: 28px;
+  color: #536e7d;
+  font-size: 1.04rem;
+  line-height: 1.75;
+}
+
+.about-list {
+  display: grid;
+  gap: 15px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.about-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--cm-ink);
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.about-list .bi {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  color: var(--cm-blue);
+}
+
+@media (max-width: 991px) {
+  .about-layout { grid-template-columns: 1fr; }
+  .about-photo-wrap { max-width: 620px; }
+  .about-photo { height: 460px; }
+}
+
+@media (max-width: 600px) {
+  .about-photo { height: 380px; }
+  .about-photo-label { right: 20px; bottom: 25px; }
+}
