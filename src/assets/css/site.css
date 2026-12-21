@@ -3,13 +3,19 @@
   --cm-ink: #123b57;
   --cm-blue: #1685b3;
   --cm-blue-dark: #0e6f9b;
+  color-scheme: light;
+}
+
+body {
+  background: #f7fbfd;
+  color: var(--cm-ink);
 }
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 1030;
-  background: rgb(255 255 255 / 96%);
+  background: #fff;
   border-bottom: 1px solid rgb(18 59 87 / 9%);
   box-shadow: 0 8px 28px rgb(18 59 87 / 5%);
   backdrop-filter: blur(14px);
