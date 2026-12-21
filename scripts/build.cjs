@@ -6,6 +6,7 @@ const sourceRoot = path.join(projectRoot, 'src');
 const outputRoot = path.join(projectRoot, 'dist');
 const headTemplate = fs.readFileSync(path.join(sourceRoot, 'partials', 'head.html'), 'utf8');
 const navbarTemplate = fs.readFileSync(path.join(sourceRoot, 'partials', 'navbar.html'), 'utf8');
+const footerTemplate = fs.readFileSync(path.join(sourceRoot, 'partials', 'footer.html'), 'utf8');
 const pages = ['home', 'services', 'blog', 'contact'];
 
 const copy = {
@@ -20,6 +21,9 @@ const copy = {
     servicesLabel: 'Services',
     blogLabel: 'Blogue',
     contactLabel: 'Contact',
+    socialLabel: 'Suivez-nous',
+    rightsLabel: 'Tous droits réservés.',
+    builtByLabel: 'Site réalisé par',
     titles: {
       home: 'Accueil', services: 'Services', blog: 'Blogue', contact: 'Contact'
     },
@@ -41,6 +45,9 @@ const copy = {
     servicesLabel: 'Services',
     blogLabel: 'Blog',
     contactLabel: 'Contact',
+    socialLabel: 'Follow us',
+    rightsLabel: 'All rights reserved.',
+    builtByLabel: 'Built by',
     titles: {
       home: 'Home', services: 'Services', blog: 'Blog', contact: 'Contact'
     },
@@ -81,6 +88,7 @@ for (const language of ['fr', 'en']) {
       basePath,
       title: copy[language].titles[page],
       description: copy[language].descriptions[page],
+      copyrightYear: String(new Date().getFullYear()),
       homeUrl: localizedUrl(language, 'home'),
       servicesUrl: localizedUrl(language, 'services'),
       blogUrl: localizedUrl(language, 'blog'),
@@ -88,7 +96,7 @@ for (const language of ['fr', 'en']) {
       languageSwitcher
     };
     const pageContent = render(fs.readFileSync(path.join(sourceRoot, 'pages', language, `${page}.html`), 'utf8'), values);
-    const html = `<!doctype html>\n<html lang="${language}" data-bs-theme="light">\n${render(headTemplate, values)}\n<body>\n${render(navbarTemplate, values)}\n${pageContent}\n</body>\n</html>\n`;
+    const html = `<!doctype html>\n<html lang="${language}" data-bs-theme="light">\n${render(headTemplate, values)}\n<body>\n${render(navbarTemplate, values)}\n${pageContent}\n${render(footerTemplate, values)}\n</body>\n</html>\n`;
     const outputDir = path.join(outputRoot, ...routeParts);
     fs.mkdirSync(outputDir, { recursive: true });
     fs.writeFileSync(path.join(outputDir, 'index.html'), html);

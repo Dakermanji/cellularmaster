@@ -11,6 +11,10 @@ document.querySelectorAll('[data-nav]').forEach((link) => {
   }
 });
 
+document.querySelectorAll('[data-current-year]').forEach((year) => {
+  year.textContent = new Date().getFullYear();
+});
+
 // Keep each before/after image aligned with its range control.
 document.querySelectorAll('[data-comparison]').forEach((comparison) => {
   const slider = comparison.querySelector('input[type="range"]');
