@@ -1148,3 +1148,125 @@ body {
   .about-photo { height: 380px; }
   .about-photo-label { right: 20px; bottom: 25px; }
 }
+
+/* Customer reviews */
+.home-reviews {
+  padding-block: clamp(72px, 8vw, 112px);
+  background:
+    radial-gradient(circle at 88% 12%, rgb(48 158 192 / 18%), transparent 32%),
+    linear-gradient(125deg, #0b2b40, #123f59 58%, #0c3149);
+}
+
+.reviews-heading {
+  max-width: 680px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.reviews-kicker {
+  margin-bottom: 12px;
+  color: #76d7ef;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+
+.reviews-heading h2 {
+  margin-bottom: 13px;
+  color: #f6fbfd;
+  font-size: clamp(2rem, 3.7vw, 3.25rem);
+  font-weight: 750;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+
+.reviews-heading > p:last-child {
+  margin: 0;
+  color: #bfd5df;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.review-card {
+  margin: 0;
+  border: 1px solid #32708a;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #1a526d, #123c55);
+  box-shadow: 0 14px 38px rgb(2 25 39 / 18%);
+}
+
+.review-card .card-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 245px;
+  padding: 28px;
+}
+
+.review-card .card-body::before {
+  position: absolute;
+  top: 32px;
+  right: 28px;
+  color: #ffd274;
+  content: "★★★★★";
+  font-size: 1rem;
+  letter-spacing: .08em;
+}
+
+.review-mark {
+  margin-bottom: 13px;
+  color: #a2eafa;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.review-card blockquote {
+  margin: 0 0 24px;
+  color: #f6fbfd;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.review-card figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid #32708a;
+}
+
+.review-card figcaption span {
+  color: #f6fbfd;
+  font-size: .9rem;
+  font-weight: 750;
+}
+
+.review-card figcaption a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #a2eafa;
+  font-size: .82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.review-card figcaption a:hover { text-decoration: underline; }
+.review-card figcaption a:focus-visible { outline: 3px solid rgb(22 133 179 / 35%); outline-offset: 4px; }
+
+@media (max-width: 1199px) {
+  .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+  .reviews-grid { grid-template-columns: 1fr; }
+  .review-card .card-body { min-height: 0; }
+}
