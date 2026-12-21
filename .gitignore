@@ -1,0 +1,16 @@
+# Archived and private project files
+.private/
+
+# Local dependencies and caches
+node_modules/
+.cache/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
