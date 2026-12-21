@@ -1335,3 +1335,30 @@ body {
 .result-comparison:focus-within { outline: 3px solid var(--cm-blue); outline-offset: 3px; }
 .results-note { margin: 20px 0 0; color: #536e7d; font-size: .78rem; text-align: center; }
 @media (max-width: 767px) { .results-grid { grid-template-columns: 1fr; } .result-comparison { height: 360px; } }
+
+/* Home FAQ */
+.home-faq {
+  padding-block: clamp(72px, 8vw, 112px);
+  background:
+    radial-gradient(circle at 8% 20%, rgb(48 158 192 / 18%), transparent 34%),
+    linear-gradient(125deg, #0b2b40, #123f59 58%, #0c3149);
+}
+.faq-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(40px, 7vw, 105px); }
+.faq-kicker { margin-bottom: 14px; color: #76d7ef; font-size: .75rem; font-weight: 800; letter-spacing: .15em; }
+.faq-intro h2 { max-width: 480px; margin-bottom: 18px; color: #f6fbfd; font-size: clamp(2rem, 3.6vw, 3.3rem); font-weight: 750; letter-spacing: -.045em; line-height: 1.15; }
+.faq-intro > p:not(.faq-kicker) { max-width: 430px; margin-bottom: 22px; color: #c5dce6; line-height: 1.7; }
+.faq-intro a { display: inline-flex; align-items: center; gap: 9px; color: #a2eafa; font-weight: 750; text-decoration: none; }
+.faq-intro a:hover { text-decoration: underline; }
+.faq-intro a:focus-visible { outline: 3px solid #a2eafa; outline-offset: 4px; }
+.faq-list { display: grid; align-content: start; gap: 12px; }
+.faq-item { border: 1px solid #32708a; border-radius: 14px; background: #17465f; }
+.faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 19px 22px; color: #f6fbfd; cursor: pointer; font-weight: 700; list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary span { display: inline-flex; align-items: center; gap: 12px; }
+.faq-question-icon { flex: 0 0 auto; color: #a2eafa; font-size: 1.12rem; }
+.faq-toggle-icon { flex: 0 0 auto; color: #a2eafa; transition: transform .2s ease; }
+.faq-item[open] .faq-toggle-icon { transform: rotate(45deg); }
+.faq-item summary:focus-visible { outline: 3px solid #a2eafa; outline-offset: 3px; border-radius: 14px; }
+.faq-item p { margin: 0; padding: 0 22px 20px; color: #c5dce6; font-size: .94rem; line-height: 1.7; }
+@media (max-width: 991px) { .faq-layout { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .faq-toggle-icon { transition: none; } }
