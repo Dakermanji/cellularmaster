@@ -4,6 +4,7 @@
 # Local dependencies and caches
 node_modules/
 .cache/
+dist/
 
 # Local environment files
 .env

@@ -1,0 +1,7 @@
+{
+  "name": "cellularmaster",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.cjs"
+  }
+}

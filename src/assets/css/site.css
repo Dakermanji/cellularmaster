@@ -1,1 +1,214 @@
 /* Cellular Master site styles. Loaded after Bootstrap. */
+:root {
+  --cm-ink: #123b57;
+  --cm-blue: #1685b3;
+  --cm-blue-dark: #0e6f9b;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: rgb(255 255 255 / 96%);
+  border-bottom: 1px solid rgb(18 59 87 / 9%);
+  box-shadow: 0 8px 28px rgb(18 59 87 / 5%);
+  backdrop-filter: blur(14px);
+}
+
+.site-navbar {
+  min-height: 84px;
+  padding-block: 10px;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.site-brand img {
+  display: block;
+  width: clamp(185px, 21vw, 230px);
+  height: auto;
+}
+
+.site-nav-links {
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.site-nav-links .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  color: var(--cm-ink);
+  font-size: .92rem;
+  font-weight: 650;
+  transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.site-nav-links .nav-link:hover,
+.site-nav-links .nav-link:focus-visible,
+.site-nav-links .nav-link[aria-current="page"] {
+  background: #e8f6fb;
+  color: var(--cm-blue-dark);
+}
+
+.site-nav-links .nav-link:focus-visible,
+.site-menu-toggle:focus-visible {
+  outline: 3px solid rgb(22 133 179 / 35%);
+  outline-offset: 3px;
+}
+
+.site-nav-links .nav-link .bi {
+  font-size: 1.08rem;
+  line-height: 1;
+}
+
+.site-nav-links .site-contact-link {
+  margin-left: 8px;
+  background: var(--cm-blue);
+  color: #fff;
+}
+
+.site-nav-links .site-contact-link:hover,
+.site-nav-links .site-contact-link:focus-visible,
+.site-nav-links .site-contact-link[aria-current="page"] {
+  background: var(--cm-blue-dark);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.site-menu-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(18 59 87 / 13%);
+  border-radius: 12px;
+  background: #f2f8fb;
+  color: var(--cm-ink);
+  font-size: 1.6rem;
+}
+
+.site-drawer .drawer-title {
+  color: var(--cm-ink);
+  font-size: 1.2rem;
+}
+
+.site-language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 18px;
+  white-space: nowrap;
+  font-size: .78rem;
+  font-weight: 750;
+  letter-spacing: .06em;
+}
+
+.site-language-switch a,
+.site-language-switch [aria-current] {
+  display: inline-flex;
+  min-width: 32px;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.site-language-switch a {
+  color: var(--cm-ink);
+  text-decoration: none;
+}
+
+.site-language-switch a:hover,
+.site-language-switch a:focus-visible {
+  background: #e8f6fb;
+  color: var(--cm-blue-dark);
+}
+
+.site-language-switch [aria-current] {
+  background: var(--cm-ink);
+  color: #fff;
+}
+
+.site-language-switch .language-divider {
+  color: #9baeba;
+}
+
+.page-shell {
+  padding-block: clamp(64px, 10vw, 120px);
+}
+
+.page-shell h1 {
+  max-width: 760px;
+  color: var(--cm-ink);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  letter-spacing: -.045em;
+}
+
+.page-shell p {
+  max-width: 620px;
+  color: #5e7481;
+  font-size: 1.08rem;
+}
+
+.page-shell .section-kicker {
+  color: var(--cm-blue-dark);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 992px) {
+  .site-drawer .drawer-body {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 991px) {
+  .site-navbar {
+    min-height: 72px;
+  }
+
+  .site-drawer .drawer-body {
+    padding-top: 12px;
+  }
+
+  .site-nav-links {
+    align-items: stretch;
+    gap: 5px;
+  }
+
+  .site-nav-links .nav-link {
+    display: flex;
+    padding: 13px 16px;
+  }
+
+  .site-nav-links .site-contact-link {
+    justify-content: center;
+    margin: 12px 0 0;
+  }
+
+  .site-language-switch {
+    display: flex;
+    justify-content: center;
+    margin: 22px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid #e6edf1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav-links .nav-link {
+    transition: none;
+  }
+}
