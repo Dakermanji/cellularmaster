@@ -87,7 +87,7 @@ for (const language of ['fr', 'en']) {
       contactUrl: localizedUrl(language, 'contact'),
       languageSwitcher
     };
-    const pageContent = fs.readFileSync(path.join(sourceRoot, 'pages', language, `${page}.html`), 'utf8');
+    const pageContent = render(fs.readFileSync(path.join(sourceRoot, 'pages', language, `${page}.html`), 'utf8'), values);
     const html = `<!doctype html>\n<html lang="${language}" data-bs-theme="light">\n${render(headTemplate, values)}\n<body>\n${render(navbarTemplate, values)}\n${pageContent}\n</body>\n</html>\n`;
     const outputDir = path.join(outputRoot, ...routeParts);
     fs.mkdirSync(outputDir, { recursive: true });
