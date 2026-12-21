@@ -937,6 +937,109 @@ body {
   .device-service-icon { flex-basis: 68px; width: 68px; height: 68px; }
 }
 
+/* Repair process */
+.home-process {
+  padding-block: clamp(72px, 8vw, 112px);
+  background:
+    radial-gradient(circle at 12% 85%, rgb(48 158 192 / 18%), transparent 32%),
+    linear-gradient(125deg, #0b2b40, #123f59 58%, #0c3149);
+}
+
+.process-heading {
+  margin-bottom: 38px;
+  text-align: center;
+}
+
+.process-kicker {
+  margin-bottom: 12px;
+  color: #76d7ef;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+
+.process-heading h2 {
+  margin: 0;
+  color: #f6fbfd;
+  font-size: clamp(2rem, 3.7vw, 3.25rem);
+  font-weight: 750;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.process-phase {
+  margin: 0 0 18px;
+  color: #a2eafa;
+  font-size: .82rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.process-phase-next {
+  margin-top: 42px;
+}
+
+.process-card {
+  border: 1px solid #32708a;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #1a526d, #123c55);
+  box-shadow: 0 14px 38px rgb(2 25 39 / 18%);
+}
+
+.process-card .card-body {
+  position: relative;
+  padding: clamp(26px, 2.7vw, 38px);
+}
+
+.process-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 29px;
+  border: 1px solid #3883a0;
+  border-radius: 16px;
+  background: #22617d;
+  color: #a2eafa;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.process-icon {
+  position: absolute;
+  top: 36px;
+  right: 36px;
+  color: #79bbd0;
+  font-size: 1.7rem;
+}
+
+.process-card .card-title {
+  margin-bottom: 12px;
+  color: #f6fbfd;
+  font-size: 1.2rem;
+  font-weight: 750;
+}
+
+.process-card .card-text {
+  margin: 0;
+  color: #c5dce6;
+  font-size: .94rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 767px) {
+  .process-grid { grid-template-columns: 1fr; }
+  .process-number { margin-bottom: 19px; }
+}
+
 /* About Cellular Master */
 .home-about {
   padding-block: clamp(72px, 8vw, 112px);
